@@ -45,6 +45,18 @@ const getLevelFromPoints = (points: number) => {
   return 1;
 };
 
+const getPointsToNextLevel = (points: number) => {
+  if (points < 5) return 5 - points;
+  if (points < 20) return 20 - points;
+  return 0; // Max level reached
+};
+
+const getNextLevelUnlock = (level: number) => {
+  if (level === 1) return "Ridiculous excuses";
+  if (level === 2) return "Outrageous excuses";
+  return "Max level reached!";
+};
+
 const getAvailableTones = (level: number) => {
   const tones = [
     { value: "realistic", label: "Realistic" },
@@ -109,8 +121,8 @@ export default function ExcuseGenerator() {
     setIsGenerating(true);
     
     try {
-      // Send to webhook
-      await fetch("https://erminmurat.app.n8n.cloud/webhook-test/get-me-outta-this", {
+      // Send to webhook and wait for response
+      const response = await fetch("https://erminmurat.app.n8n.cloud/webhook-test/get-me-outta-this", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -121,22 +133,32 @@ export default function ExcuseGenerator() {
         })
       });
       
-      updatePoints();
+      if (response.ok) {
+        const data = await response.text();
+        setExcuse(data);
+        updatePoints();
+        
+        toast({
+          title: "Excuse generated!",
+          description: "Your escape route has been prepared.",
+        });
+      } else {
+        throw new Error("Webhook response not ok");
+      }
+      
     } catch (error) {
       console.error("Failed to send to webhook:", error);
+      // Fallback to random excuse if webhook fails
+      const randomExcuse = EXCUSES[Math.floor(Math.random() * EXCUSES.length)];
+      setExcuse(randomExcuse);
+      
+      toast({
+        title: "Excuse generated!",
+        description: "Your escape route has been prepared (using backup system).",
+      });
     }
     
-    // Simulate API delay for better UX
-    await new Promise(resolve => setTimeout(resolve, 1200));
-    
-    const randomExcuse = EXCUSES[Math.floor(Math.random() * EXCUSES.length)];
-    setExcuse(randomExcuse);
     setIsGenerating(false);
-    
-    toast({
-      title: "Excuse generated!",
-      description: "Your escape route has been prepared.",
-    });
   };
 
   const fillExample = (example: string) => {
@@ -152,9 +174,16 @@ export default function ExcuseGenerator() {
               <Sparkles className="text-primary" />
               What's the situation?
             </div>
-            <div className="flex items-center gap-2 text-sm">
-              <Trophy className="text-primary w-4 h-4" />
-              Level {level} • {points} points
+            <div className="flex flex-col items-end text-sm">
+              <div className="flex items-center gap-2">
+                <Trophy className="text-primary w-4 h-4" />
+                Level {level} • {points} points
+              </div>
+              {level < 3 && (
+                <p className="text-xs text-muted-foreground">
+                  {getPointsToNextLevel(points)} more for {getNextLevelUnlock(level)}
+                </p>
+              )}
             </div>
           </CardTitle>
         </CardHeader>
