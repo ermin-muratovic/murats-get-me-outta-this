@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, RefreshCw } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sparkles, RefreshCw, Trophy } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const EXCUSES = [
@@ -38,11 +39,62 @@ const EXAMPLE_PROBLEMS = [
   "Going to the gym"
 ];
 
+const getLevelFromPoints = (points: number) => {
+  if (points >= 20) return 3;
+  if (points >= 5) return 2;
+  return 1;
+};
+
+const getAvailableTones = (level: number) => {
+  const tones = [
+    { value: "realistic", label: "Realistic" },
+    { value: "funny", label: "Funny" }
+  ];
+  
+  if (level >= 2) {
+    tones.push({ value: "ridiculous", label: "Ridiculous" });
+  }
+  
+  if (level >= 3) {
+    tones.push({ value: "outrageous", label: "Outrageous" });
+  }
+  
+  return tones;
+};
+
 export default function ExcuseGenerator() {
   const [problem, setProblem] = useState("");
+  const [tone, setTone] = useState("realistic");
   const [excuse, setExcuse] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [points, setPoints] = useState(0);
+  const [level, setLevel] = useState(1);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const savedPoints = parseInt(localStorage.getItem("excuse-points") || "0");
+    setPoints(savedPoints);
+    setLevel(getLevelFromPoints(savedPoints));
+  }, []);
+
+  const updatePoints = () => {
+    const newPoints = points + 1;
+    setPoints(newPoints);
+    setLevel(getLevelFromPoints(newPoints));
+    localStorage.setItem("excuse-points", newPoints.toString());
+    
+    if (newPoints === 5) {
+      toast({
+        title: "Level up! 🎉",
+        description: "You've reached level 2! Ridiculous excuses unlocked.",
+      });
+    } else if (newPoints === 20) {
+      toast({
+        title: "Level up! 🚀",
+        description: "You've reached level 3! Outrageous excuses unlocked.",
+      });
+    }
+  };
 
   const generateExcuse = async () => {
     if (!problem.trim()) {
@@ -55,6 +107,24 @@ export default function ExcuseGenerator() {
     }
 
     setIsGenerating(true);
+    
+    try {
+      // Send to webhook
+      await fetch("https://erminmurat.app.n8n.cloud/webhook-test/get-me-outta-this", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: problem,
+          tone: tone
+        })
+      });
+      
+      updatePoints();
+    } catch (error) {
+      console.error("Failed to send to webhook:", error);
+    }
     
     // Simulate API delay for better UX
     await new Promise(resolve => setTimeout(resolve, 1200));
@@ -77,9 +147,15 @@ export default function ExcuseGenerator() {
     <div className="w-full max-w-2xl mx-auto space-y-6">
       <Card className="shadow-warm">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-foreground">
-            <Sparkles className="text-primary" />
-            What's the situation?
+          <CardTitle className="flex items-center justify-between text-foreground">
+            <div className="flex items-center gap-2">
+              <Sparkles className="text-primary" />
+              What's the situation?
+            </div>
+            <div className="flex items-center gap-2 text-sm">
+              <Trophy className="text-primary w-4 h-4" />
+              Level {level} • {points} points
+            </div>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -89,6 +165,22 @@ export default function ExcuseGenerator() {
             onChange={(e) => setProblem(e.target.value)}
             className="min-h-24 resize-none"
           />
+          
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-foreground">Excuse Tone</label>
+            <Select value={tone} onValueChange={setTone}>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose your tone" />
+              </SelectTrigger>
+              <SelectContent>
+                {getAvailableTones(level).map((toneOption) => (
+                  <SelectItem key={toneOption.value} value={toneOption.value}>
+                    {toneOption.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           
           <div className="space-y-2">
             <p className="text-sm text-muted-foreground">Need inspiration? Try these:</p>
