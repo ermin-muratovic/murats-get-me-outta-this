@@ -42,6 +42,16 @@ const Index = () => {
                 Instant results
               </div>
             </div>
+
+            {/* Buy Me A Coffee Button */}
+            <div className="pt-6">
+              <div 
+                className="flex justify-center"
+                dangerouslySetInnerHTML={{
+                  __html: `<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="WbrlKiz" data-color="#FF5F5F" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>`
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -52,13 +62,80 @@ const Index = () => {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            Remember: Use these excuses responsibly and sparingly. 
-            <br className="hidden sm:inline" />
-            Sometimes the truth is the best policy!
-          </p>
+      <footer className="border-t border-border/50 py-12">
+        <div className="container mx-auto px-4">
+          {/* Creator Info */}
+          <div className="text-center space-y-6 max-w-3xl mx-auto mb-8">
+            <div className="space-y-4">
+              <p className="text-lg font-medium text-foreground">👋 Hey, I'm Ermin Muratović</p>
+              <p className="text-base text-muted-foreground">
+                🧠 Entrepreneur | 💻 Software Engineer | 📊 Business & Finance Advisor
+              </p>
+              <p className="text-base text-muted-foreground">
+                ✍️ Creator | 👨‍🏫 Teacher | 🕌 Muslim
+              </p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                I'm building tools, stories, and side projects — from tech with impact to quirky experiments like the "Get Me Outta This" App 😄
+              </p>
+              <p className="text-base text-muted-foreground">
+                If any of this made you think, smile, or helped in any way — consider buying me a coffee.
+              </p>
+              <p className="text-base font-medium text-foreground">
+                Every ☕ fuels the next idea.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                🌍 From: 🇧🇦 ZV | 🇦🇹 VI | 🇩🇪 BOT | 🇵🇹 LX
+              </p>
+            </div>
+
+            {/* Social Links */}
+            <div className="space-y-4">
+              <p className="text-base text-muted-foreground">You can find me on</p>
+              <div className="flex justify-center gap-4">
+                <a 
+                  href="https://linkedin.com/in/ermin-muratovic" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary/80 transition-smooth"
+                >
+                  <i className="fab fa-linkedin fa-lg"></i>
+                </a>
+                <a 
+                  href="https://twitter.com/erminm" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary/80 transition-smooth"
+                >
+                  <i className="fab fa-twitter fa-lg"></i>
+                </a>
+                <a 
+                  href="https://www.instagram.com/erminmurat/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary/80 transition-smooth"
+                >
+                  <i className="fab fa-instagram fa-lg"></i>
+                </a>
+                <a 
+                  href="https://github.com/ermin-muratovic" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary/80 transition-smooth"
+                >
+                  <i className="fab fa-github fa-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Disclaimer */}
+          <div className="text-center pt-8 border-t border-border/30">
+            <p className="text-sm text-muted-foreground">
+              Remember: Use these excuses responsibly and sparingly. 
+              <br className="hidden sm:inline" />
+              Sometimes the truth is the best policy!
+            </p>
+          </div>
         </div>
       </footer>
     </div>
