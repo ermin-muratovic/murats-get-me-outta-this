@@ -37,7 +37,9 @@ const getNextLevelUnlock = (level: number) => {
 const getAvailableTones = (level: number) => {
   const tones = [
     { value: "realistic", label: "Realistic" },
-    { value: "funny", label: "Funny" }
+    { value: "funny", label: "Funny" },
+    { value: "polite", label: "Polite" },
+    { value: "passive-aggressive", label: "Passive-aggressive" }
   ];
   
   if (level >= 2) {
