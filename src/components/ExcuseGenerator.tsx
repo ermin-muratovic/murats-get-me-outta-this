@@ -4,31 +4,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, RefreshCw, Trophy } from "lucide-react";
+import { Sparkles, RefreshCw, Trophy, Phone, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
-const EXCUSES = [
-  "My cat has developed separation anxiety and I can't leave them alone right now.",
-  "I'm having an allergic reaction to something and need to figure out what it is.",
-  "My neighbor's water pipe burst and flooded my place - I need to deal with the cleanup.",
-  "I got food poisoning from that new restaurant everyone's been raving about.",
-  "My car broke down in the middle of nowhere and I'm waiting for a tow truck.",
-  "I accidentally locked myself out and the locksmith won't be here for hours.",
-  "My elderly relative needs urgent help with their computer/phone and I'm the only one who can assist.",
-  "I have a migraine so severe that I can't even look at screens properly.",
-  "My basement is flooding and I need to move everything before it gets ruined.",
-  "I'm having a severe panic attack and need to stay somewhere familiar and safe.",
-  "My dog ate something toxic and I need to rush them to the emergency vet.",
-  "The power went out and spoiled all my food - I need to go grocery shopping immediately.",
-  "I'm dealing with a family emergency that just came up unexpectedly.",
-  "I have severe stomach flu and I'm basically living in the bathroom right now.",
-  "My apartment's smoke detector has been beeping for hours and I can't figure out how to fix it.",
-  "I'm having a bad reaction to new medication and need to contact my doctor.",
-  "My upstairs neighbor's toilet is leaking through my ceiling.",
-  "I twisted my ankle really badly and can barely walk.",
-  "I'm having dental pain so severe I can't concentrate on anything else.",
-  "My phone and laptop both died and I need to get them fixed to handle important communications."
-];
 
 const EXAMPLE_PROBLEMS = [
   "Awkward family dinner",
@@ -81,6 +58,7 @@ export default function ExcuseGenerator() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [points, setPoints] = useState(0);
   const [level, setLevel] = useState(1);
+  const [error, setError] = useState("");
   const { toast } = useToast();
 
   useEffect(() => {
@@ -119,6 +97,7 @@ export default function ExcuseGenerator() {
     }
 
     setIsGenerating(true);
+    setError(""); // Clear any previous errors
     
     try {
       // Send to webhook and wait for response
@@ -148,13 +127,13 @@ export default function ExcuseGenerator() {
       
     } catch (error) {
       console.error("Failed to send to webhook:", error);
-      // Fallback to random excuse if webhook fails
-      const randomExcuse = EXCUSES[Math.floor(Math.random() * EXCUSES.length)];
-      setExcuse(randomExcuse);
+      setError("Something went wrong while generating your excuse. Please try again.");
+      setExcuse("");
       
       toast({
-        title: "Excuse generated!",
-        description: "Your escape route has been prepared (using backup system).",
+        title: "Oops! Something went wrong",
+        description: "Failed to generate your excuse. Please try again.",
+        variant: "destructive",
       });
     }
     
@@ -268,6 +247,55 @@ export default function ExcuseGenerator() {
           </CardContent>
         </Card>
       )}
+
+      {error && (
+        <Card className="shadow-warm border-destructive/20 bg-destructive/5">
+          <CardHeader>
+            <CardTitle className="text-destructive flex items-center gap-2">
+              <AlertCircle className="w-5 h-5" />
+              Oops! Something went wrong
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-foreground mb-4">{error}</p>
+            <Button
+              onClick={generateExcuse}
+              variant="outline"
+              disabled={isGenerating}
+            >
+              <RefreshCw className={isGenerating ? "animate-spin" : ""} />
+              Try Again
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      <Card className="shadow-warm border-muted/20">
+        <CardHeader>
+          <CardTitle className="text-foreground flex items-center gap-2">
+            <Sparkles className="text-primary w-5 h-5" />
+            Coming Soon
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/20">
+              <Trophy className="text-primary w-5 h-5 mt-0.5" />
+              <div>
+                <h4 className="font-medium text-foreground">Excuse History for Logged Users</h4>
+                <p className="text-sm text-muted-foreground">Track your past excuses and see your most used escape routes</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/20">
+              <Phone className="text-primary w-5 h-5 mt-0.5" />
+              <div>
+                <h4 className="font-medium text-foreground">Emergency Call Feature</h4>
+                <p className="text-sm text-muted-foreground">Trigger an automated phone call to help you escape any situation instantly</p>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
