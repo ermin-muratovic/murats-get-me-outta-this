@@ -101,7 +101,7 @@ export default function ExcuseGenerator() {
     
     try {
       // Send to webhook and wait for response
-      const response = await fetch("https://erminmurat.app.n8n.cloud/webhook-test/get-me-outta-this", {
+      const response = await fetch("https://erminmurat.app.n8n.cloud/webhook/get-me-outta-this", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
