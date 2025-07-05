@@ -42,16 +42,6 @@ const Index = () => {
                 Instant results
               </div>
             </div>
-
-            {/* Buy Me A Coffee Button */}
-            <div className="pt-6">
-              <div 
-                className="flex justify-center"
-                dangerouslySetInnerHTML={{
-                  __html: `<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="WbrlKiz" data-color="#FF5F5F" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>`
-                }}
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -125,6 +115,16 @@ const Index = () => {
                   <i className="fab fa-github fa-lg"></i>
                 </a>
               </div>
+            </div>
+
+            {/* Buy Me A Coffee Button */}
+            <div className="pt-6">
+              <div 
+                className="flex justify-center"
+                dangerouslySetInnerHTML={{
+                  __html: `<script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="WbrlKiz" data-color="#FF5F5F" data-emoji="☕" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>`
+                }}
+              />
             </div>
           </div>
 
