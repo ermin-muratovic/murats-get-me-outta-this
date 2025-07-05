@@ -113,8 +113,8 @@ export default function ExcuseGenerator() {
       });
       
       if (response.ok) {
-        const data = await response.text();
-        setExcuse(data);
+        const data = await response.json();
+        setExcuse(data.output);
         updatePoints();
         
         toast({
