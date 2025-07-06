@@ -147,7 +147,7 @@ export default function ExcuseGenerator() {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-6 mt-8">
+    <div className="w-full max-w-2xl mx-auto space-y-6">
       <Card className="shadow-warm">
         <CardHeader>
           <CardTitle className="flex items-center justify-between text-foreground">
