@@ -56,7 +56,7 @@ const Index = () => {
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-foreground animate-fade-in">
-              👋 Hey, I'm Ermin Muratović
+              👋 Hey, I'm Ermin Muratović - Creator of this app
             </h2>
             
             <p className="text-lg text-muted-foreground">
