@@ -1,6 +1,6 @@
 import ExcuseGenerator from "@/components/ExcuseGenerator";
 import { Badge } from "@/components/ui/badge";
-import { Zap, Shield, Lightbulb } from "lucide-react";
+import { Zap, Shield, Lightbulb, Linkedin, Twitter, Instagram, Github } from "lucide-react";
 import heroImage from "@/assets/hero-escape.jpg";
 
 const Index = () => {
@@ -50,6 +50,88 @@ const Index = () => {
       <div className="container mx-auto px-4 pb-16">
         <ExcuseGenerator />
       </div>
+
+      {/* About Section */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold text-foreground">
+              👋 Hey, I'm Ermin Muratović
+            </h2>
+            
+            <p className="text-lg text-muted-foreground">
+              🧠 Entrepreneur | 💻 Software Engineer | 📊 Business & Finance Advisor
+            </p>
+            
+            <p className="text-lg text-muted-foreground">
+              ✍️ Creator | 👨‍🏫 Teacher | 🕌 Muslim
+            </p>
+            
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              I'm building tools, stories, and side projects — from tech with impact to quirky experiments like the "Get Me Outta This" App 😄
+            </p>
+            
+            <p className="text-base text-muted-foreground">
+              If any of this made you think, smile, or helped in any way — 
+              <a 
+                href="https://buymeacoffee.com/wbrlkiz" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline ml-1"
+              >
+                consider buying me a coffee
+              </a>.
+            </p>
+            
+            <p className="text-base text-muted-foreground">
+              Every ☕ fuels the next idea.
+            </p>
+            
+            <p className="text-sm text-muted-foreground">
+              🌍 From: 🇧🇦 ZV | 🇦🇹 VI | 🇩🇪 BOT | 🇵🇹 LX
+            </p>
+          </div>
+          
+          {/* Social Links */}
+          <div className="space-y-4 pt-8">
+            <p className="text-muted-foreground">You can find me on</p>
+            <div className="flex justify-center gap-4">
+              <a
+                href="https://linkedin.com/in/ermin-muratovic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+              >
+                <Linkedin className="w-5 h-5 text-foreground" />
+              </a>
+              <a
+                href="https://twitter.com/erminm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+              >
+                <Twitter className="w-5 h-5 text-foreground" />
+              </a>
+              <a
+                href="https://www.instagram.com/erminmurat/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+              >
+                <Instagram className="w-5 h-5 text-foreground" />
+              </a>
+              <a
+                href="https://github.com/ermin-muratovic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-colors"
+              >
+                <Github className="w-5 h-5 text-foreground" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="border-t border-border/50 py-8">
