@@ -148,7 +148,7 @@ export default function ExcuseGenerator() {
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
-      <Card className="shadow-warm">
+      <Card className="shadow-warm mt-8">
         <CardHeader>
           <CardTitle className="flex items-center justify-between text-foreground">
             <div className="flex items-center gap-2">
