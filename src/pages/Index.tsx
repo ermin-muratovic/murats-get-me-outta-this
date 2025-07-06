@@ -120,7 +120,7 @@ const Index = () => {
             {/* Buy Me A Coffee Button */}
             <div className="pt-6">
               <div className="flex justify-center">
-                <a href="https://www.buymeacoffee.com/WbrlKiz" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+                <a href="https://www.buymeacoffee.com/WbrlKiz" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style={{height: '60px', width: '217px'}} /></a>
               </div>
             </div>
           </div>
