@@ -55,7 +55,7 @@ const Index = () => {
       <section className="container mx-auto px-4 py-16">
         <div className="max-w-3xl mx-auto text-center space-y-6">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-foreground">
+            <h2 className="text-2xl font-bold text-foreground animate-fade-in">
               👋 Hey, I'm Ermin Muratović
             </h2>
             
