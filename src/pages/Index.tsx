@@ -68,7 +68,7 @@ const Index = () => {
                 I'm building tools, stories, and side projects — from tech with impact to quirky experiments like the "Get Me Outta This" App 😄
               </p>
               <p className="text-base text-muted-foreground">
-                If any of this made you think, smile, or helped in any way — consider buying me a coffee.
+                If any of this made you think, smile, or helped in any way — <a href="https://buymeacoffee.com/wbrlkiz" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-smooth underline">consider buying me a coffee</a>.
               </p>
               <p className="text-base font-medium text-foreground">
                 Every ☕ fuels the next idea.
